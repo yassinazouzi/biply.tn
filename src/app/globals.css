@@ -535,6 +535,19 @@ svg { flex: 0 0 auto; }
 .password-field > button { min-width: 44px; min-height: 44px; }
 .auth-switch { margin-block: 18px 0; }
 .auth-switch a { color: #8f3518; font-weight: 750; }
+
+/* Shared Biply surfaces */
+.auth-page { background: #f7f8fa; }
+.auth-aside { background: #18212c; }
+.auth-quote .display { font-family: inherit; font-weight: 850; line-height: 1.05; }
+.auth-form-box h1, .cashier-heading h1, .kitchen-heading h1 { color: #18212c; }
+.auth-form-box .journey-action { background: #e95019; color: white; }
+.auth-form-box .journey-action:hover { background: #bf3d10; }
+.app-topbar { border-block-end: 3px solid #e95019; }
+.app-links > a[aria-current="page"], .app-more[data-current="true"] > summary { background: #fff1e9; color: #8f3518; }
+.cashier-categories button[aria-pressed="true"] { background: #fff1e9; border-color: #e95019; }
+.tv-head { border-block-end: 4px solid #e95019; background: white; }
+.tv-screen { background: #f7f8fa; }
 .member-row, .admin-row { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #eef0f2; padding: 14px 0; }
 .member-row:last-child, .admin-row:last-child { border-bottom: 0; }
 .member-info { display: grid; flex: 1; gap: 2px; }

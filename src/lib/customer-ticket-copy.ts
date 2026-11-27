@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/locale";
 import type { QueueStatus } from "@/lib/queue";
 
 type StatusCopy = { title: string; description?: string };
@@ -95,5 +95,30 @@ export const customerTicketCopy: Record<Locale, TicketCopy> = {
     stale: "انقطع الاتصال. نعرض آخر حالة معروفة.",
     retry: "حاول مجددًا",
     rescan: "امسح رمز QR على تذكرتك مجددًا أو اطلب المساعدة عند نقطة الاستلام.",
+  },
+  aeb: {
+    orderNumber: "نمرة الكوموند",
+    waiting: { title: "كوموندتك وصلتنا", description: "سجّلنا كوموندتك. توّا نحضّروها." },
+    preparing: { title: "نحضّروا في كوموندتك", description: "الفريق قاعد يحضّر في كوموندتك." },
+    ready: { title: "كوموندتك حاضرة!" },
+    picked_up: { title: "خذيت كوموندتك", description: "بالشفاء! نستنّاو فيك مرّة أخرى." },
+    cancelled: { title: "الكوموند تلغات", description: "كان عندك سؤال، اسأل الفريق في الكونتوار." },
+    loading: { title: "قاعدين نثبّتوا في التيكي…" },
+    missing: { title: "ما لقيناش التيكي" },
+    connection: { title: "الكونكسيون تقصّت", description: "ثبّت في الكونكسيون باش تتابع كوموندتك." },
+    progress: "وين وصلت الكوموند",
+    steps: ["وصلتنا", "قاعدين نحضّروا", "حاضرة"],
+    pickup: "امشي للكونتوار باش تاخو كوموندتك.",
+    keepOpen: "خلّي الصفحة محلولة باش تسمع البيب.",
+    enableSound: "شعّل الصوت",
+    soundOn: "الصوت شاعل",
+    soundError: "ما نجّمناش نشعّلوا الصوت في المتصفّح هذا.",
+    enableNotifications: "خلّي الإشعارات تخدم",
+    notificationsOn: "الإشعارات تخدم",
+    notificationsDenied: "المتصفّح مسكّر الإشعارات.",
+    notificationError: "المتصفّح ما نجّمش يوري الإشعار.",
+    stale: "الكونكسيون تقصّت. هاذي آخر حالة نعرفوها.",
+    retry: "عاود جرّب",
+    rescan: "عاود سكان الـQR اللي في التيكي، وإلا اسأل الفريق في الكونتوار.",
   },
 };

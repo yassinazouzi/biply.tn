@@ -11,17 +11,18 @@ pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000`. Without Supabase variables, the dashboard, kitchen, TV, and sample customer tickets use a local browser demo. Changes synchronize between those views on the same device. The language switcher offers French, Arabic (RTL), and English.
+Open `http://localhost:3000`. Without Supabase variables, the dashboard, kitchen, TV, and sample customer tickets use a local browser demo. Changes synchronize between those views on the same device. The language switcher offers French, English, standard Arabic (RTL), and Tunisian Arabic (تونسي, RTL).
 
 ## Enable Supabase
 
-1. Install the [Supabase CLI](https://supabase.com/docs/guides/cli) and Docker.
-2. Start a local Supabase stack and apply the schema plus sample data:
+1. Install the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) and start Docker Desktop.
+2. Start the local Supabase stack. On first launch, the CLI applies the migrations and loads `supabase/seed.sql`:
 
    ```bash
    supabase start
-   supabase db reset
    ```
+
+   If the local stack already contains data, apply pending migrations with `supabase migration up --local`. Use `supabase db reset` only to recreate a disposable local database.
 
 3. Copy `.env.example` to `.env.local`, then set the URL and anon key printed by `supabase status`:
 
@@ -42,7 +43,7 @@ Do not use these credentials in a deployed environment. Hosted Supabase projects
 
 ## MVP routes
 
-- `/` — French commercial landing page, interactive product preview, and indicative TND example pricing.
+- `/` — Multilingual landing page, interactive product preview, and indicative TND example pricing.
 - `/signup`, `/login` — Supabase Auth forms and first-workspace setup.
 - `/cashier` — touch-friendly catalog, basket and TND total. Saves orders and opens a printable QR ticket. Owners and managers can add and edit catalog items here.
 - `/dashboard` — manual order entry, QR creation, queue filters, and status actions.

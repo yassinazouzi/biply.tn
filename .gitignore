@@ -7,6 +7,8 @@ coverage/
 .env
 .env.*
 !.env.example
+supabase/.branches/
+supabase/.temp/
 .vercel
 .impeccable/questions/roll.json
 .impeccable/review/

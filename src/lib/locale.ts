@@ -1,15 +1,15 @@
-export const locales = ["fr", "en", "ar"] as const;
+export const locales = ["fr", "en", "ar", "aeb"] as const;
 export type Locale = (typeof locales)[number];
 export const localeCookie = "biply-language";
 export const defaultLocale: Locale = "fr";
-export const markets: Record<Locale, string> = { fr: "fr-TN", en: "en-GB", ar: "ar-TN" };
+export const markets: Record<Locale, string> = { fr: "fr-TN", en: "en-GB", ar: "ar-TN", aeb: "ar-TN" };
 
 export function isLocale(value: unknown): value is Locale {
-  return value === "fr" || value === "en" || value === "ar";
+  return typeof value === "string" && locales.some((locale) => locale === value);
 }
 
 export function localeDirection(locale: Locale) {
-  return locale === "ar" ? "rtl" : "ltr";
+  return locale === "ar" || locale === "aeb" ? "rtl" : "ltr";
 }
 
 export function chooseLocale(preference: unknown, acceptLanguage: string | null): Locale {

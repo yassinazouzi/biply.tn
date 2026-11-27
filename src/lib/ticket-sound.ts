@@ -1,19 +1,26 @@
-export function playTicketPing(context: AudioContext) {
-  const oscillator = context.createOscillator();
-  const gain = context.createGain();
-  const time = context.currentTime;
-  oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(880, time);
-  oscillator.frequency.setValueAtTime(1174, time + 0.12);
-  gain.gain.setValueAtTime(0.0001, time);
-  gain.gain.exponentialRampToValueAtTime(0.12, time + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.42);
-  oscillator.connect(gain);
-  gain.connect(context.destination);
-  oscillator.start();
-  oscillator.stop(time + 0.44);
-  oscillator.onended = () => {
-    oscillator.disconnect();
-    gain.disconnect();
-  };
+export function playTicketPing(context: BaseAudioContext) {
+  const onset = context.currentTime + 0.012;
+  // Bell-like partials fade at different rates after a quick strike.
+  const partials = [
+    { frequency: 988, peak: 0.18, decay: 0.19 },
+    { frequency: 1976, peak: 0.07, decay: 0.085 },
+    { frequency: 2707, peak: 0.035, decay: 0.035 },
+  ];
+
+  for (const { frequency, peak, decay } of partials) {
+    const tone = context.createOscillator();
+    const volume = context.createGain();
+    tone.frequency.value = frequency;
+    volume.gain.setValueAtTime(0, onset);
+    volume.gain.linearRampToValueAtTime(peak, onset + 0.003);
+    volume.gain.setTargetAtTime(0, onset + 0.003, decay);
+    tone.connect(volume);
+    volume.connect(context.destination);
+    tone.onended = () => {
+      tone.disconnect();
+      volume.disconnect();
+    };
+    tone.start(onset);
+    tone.stop(onset + decay * 7);
+  }
 }

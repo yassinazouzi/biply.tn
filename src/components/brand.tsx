@@ -54,11 +54,12 @@ function NavMenu({ label, className, Icon, children, current = false }: {
 }
 
 export function MarketingNav() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const links = (
     <>
       <a href="#comment-ca-marche">{t("Comment ça marche")}</a>
       <a href="#fonctionnalites">{t("Fonctionnalités")}</a>
+      <a href="#secteurs">{({fr:"Secteurs",en:"Industries",ar:"القطاعات",aeb:"القطاعات"})[locale]}</a>
       <a href="#tarifs">{t("Tarifs")}</a>
     </>
   );
@@ -68,12 +69,12 @@ export function MarketingNav() {
     <div className="nav-actions">
       <LocaleSwitcher />
       <Link href="/login" className="btn btn-secondary site-desktop-action">{t("Connexion")}</Link>
-      <Link href="/cashier" className="btn site-desktop-action">{t("Essayer la démo")} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <a href="#demo-buzzer" className="btn site-desktop-action">{t("Essayer la démo")} <ArrowUpRight size={16} aria-hidden="true" /></a>
       <NavMenu Icon={Menu} className="site-more" label={t("Menu")}>
         <nav aria-label={t("Navigation principale")}>
           {links}
           <Link href="/login">{t("Connexion")}</Link>
-          <Link href="/cashier">{t("Essayer la démo")} <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <a href="#demo-buzzer">{t("Essayer la démo")} <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
       </NavMenu>
     </div>

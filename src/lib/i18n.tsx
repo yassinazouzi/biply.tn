@@ -4,10 +4,11 @@ import { Globe2 } from "lucide-react";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { defaultLocale, isLocale, localeCookie, localeDirection, locales, markets, type Locale } from "@/lib/locale";
 import { formatMillimes } from "@/lib/cashier";
+import { tunisianCopy } from "@/lib/tunisian-copy";
 export type { Locale } from "@/lib/locale";
 const LOCALE_KEY = "biply-locale-v1";
 
-const translations: Record<Exclude<Locale,"fr">, Record<string,string>> = {
+const translations: Record<"en" | "ar", Record<string, string>> = {
   en: {
     "Votre formule, sans surprise.":"Your plan, clearly explained.","Vos abonnements et tarifs Biply en dinars tunisiens.":"Biply subscriptions and pricing in Tunisian dinars.","Aucun abonnement réel n’est actif. Les montants ci-dessous sont des exemples, non contractuels.":"No real subscription is active. Prices below are illustrative and non-binding.","par mois · montant enregistré":"per month · recorded amount","Grandissez quand le service le demande.":"Grow when your service calls for it.","Choisissez une formule quand la facturation sera activée.":"Choose a plan once billing is enabled.","Aucun paiement n’est collecté dans le MVP. Aucune offre commerciale n’est encore disponible à la souscription.":"The MVP does not collect payments. No commercial plan is available for purchase yet.","Voir les formules de démonstration":"See example plans",
     "Les bonnes personnes, au bon endroit.":"The right people, in the right place.","Invitez l’équipe qui fait tourner le service.":"Invite the team that keeps service moving.","membre":"member","membres":"members","Les rôles suivent les règles d’accès de votre établissement.":"Roles follow your location’s access rules.","Un lien à partager avec la personne invitée.":"A link to share with the invited teammate.","Équipe · service quotidien":"Staff · day-to-day service","Gestionnaire · établissement et équipe":"Manager · locations and team","Biply ne transmet pas encore les e-mails d’invitation: copiez ce lien et envoyez-le à la personne, qui devra s’inscrire avec cette adresse.":"Biply does not send invitation emails yet. Copy this link and send it to the teammate; they must sign up using this email address.","Chaque adresse, son propre rythme.":"Each location, its own rhythm.","La démonstration montre une adresse. La création d’établissements demande un compte configuré.":"The demo shows one location. Adding locations requires a configured account.","établissement":"location","établissements":"locations","Commerce":"Business","En pause":"Paused","Type de commerce":"Business type","Chaque établissement garde sa propre file.":"Each location keeps its own queue.","Ex. Chez Yasmine · Lac":"e.g. Chez Yasmine · Lac","Ajouter":"Add","Type":"Type","Nom":"Name","Modifications refusées. Vérifiez vos droits.":"Changes were rejected. Check your access.","Établissement non ajouté. Seuls les propriétaires et gestionnaires peuvent en créer un.":"Location not added. Only owners and managers can create one.","BIPLY NE TRANSMET PAS":"BIPLY DOES NOT SEND",
@@ -55,7 +56,7 @@ const translations: Record<Exclude<Locale,"fr">, Record<string,string>> = {
   },
 };
 
-const extraTranslations: Record<Exclude<Locale,"fr">, Record<string,string>> = {
+const extraTranslations: Record<"en" | "ar", Record<string, string>> = {
   en: {
     "Caisse":"Cashier","Commandes":"Orders","Catalogue":"Catalog","Catégories du catalogue":"Catalog categories","Menus":"Meal deals","Sandwichs":"Sandwiches","Accompagnements":"Sides","Boissons":"Drinks","Panier":"Basket","article":"item","articles":"items","Retirer":"Remove","Comptoir":"Counter","Total":"Total",
     "Ajoutez les articles, puis remettez le ticket QR au client.":"Add items, then hand the QR ticket to the customer.","Aucun article dans cette catégorie.":"There are no items in this category.","Sélectionnez un article pour commencer.":"Select an item to start.","Nom du client (facultatif)":"Customer name (optional)","Enregistrer la commande":"Save order","Impossible de charger le catalogue.":"Could not load the catalog.","Gérer le catalogue":"Manage catalog","Article":"Item","Nouvel article":"New item","Catégorie":"Category","Prix (TND)":"Price (TND)","Article enregistré.":"Item saved.","Vérifiez le nom, la catégorie et le prix.":"Check the name, category and price.","Vérifiez les articles, les quantités et les prix du catalogue.":"Check the catalog items, quantities and prices.","La commande n’a pas pu être créée.":"Could not create the order.",
@@ -94,7 +95,7 @@ const extraTranslations: Record<Exclude<Locale,"fr">, Record<string,string>> = {
   },
 };
 
-const siteTranslations: Record<Exclude<Locale, "fr">, Record<string, string>> = {
+const siteTranslations: Record<"en" | "ar", Record<string, string>> = {
   en: {
     "Langue": "Language",
     "Biply, accueil": "Biply, home",
@@ -287,7 +288,12 @@ export function LocaleProvider({ children, initialLocale }: { children: ReactNod
     try { saveLocaleCookie(next); } catch { /* Session still switches language. */ }
     try { localStorage.setItem(LOCALE_KEY, next); } catch { /* Cross-tab sync is optional. */ }
   }
-  const t = (value: string) => locale === "fr" ? value : siteTranslations[locale][value] ?? translations[locale][value] ?? extraTranslations[locale][value] ?? value;
+  function t(value: string) {
+    if (locale === "fr") return value;
+    const language = locale === "aeb" ? "ar" : locale;
+    const fallback = siteTranslations[language][value] ?? translations[language][value] ?? extraTranslations[language][value] ?? value;
+    return locale === "aeb" ? (tunisianCopy[value] ?? fallback) : fallback;
+  }
   return <LocaleContext.Provider value={{ locale, setLocale, t }}>{children}</LocaleContext.Provider>;
 }
 
@@ -308,7 +314,7 @@ export function LocalAmount({ amount }: { amount: number }) {
 
 export function LocaleSwitcher() {
   const { locale, setLocale, t } = useLocale();
-  const names = { fr: "Français", en: "English", ar: "العربية" };
+  const names: Record<Locale, string> = { fr: "Français", en: "English", ar: "العربية", aeb: "تونسي" };
   return (
     <label className="locale-switch">
       <Globe2 size={17} aria-hidden="true" />

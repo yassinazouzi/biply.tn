@@ -13,6 +13,13 @@ describe("Biply language preference", () => {
     expect(chooseLocale("unknown", "ar-TN,en;q=0.8")).toBe("ar");
   });
 
+  it("keeps Tunisian Arabic distinct from standard Arabic", () => {
+    expect(chooseLocale(undefined, "aeb-TN,ar;q=0.9")).toBe("aeb");
+    expect(chooseLocale("aeb", "fr-TN")).toBe("aeb");
+    expect(chooseLocale(undefined, "ar-TN")).toBe("ar");
+    expect(localeDirection("aeb")).toBe("rtl");
+  });
+
   it("formats service time in the venue timezone", () => {
     expect(formatServiceTime("2026-11-27T12:30:00Z", "en")).toBe("13:30");
   });
