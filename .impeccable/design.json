@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T15:45:00Z",
+  "title": "Design System: Biply.tn",
+  "extensions": {
+    "colorMeta": {
+      "orange": { "role": "primary", "displayName": "Signal Orange", "canonical": "#FF6B35", "tonalRamp": ["#34180E", "#592A17", "#7E3D21", "#A4512C", "#C76637", "#E47743", "#F7976B", "#FFD4C1"] },
+      "orange-dark": { "role": "primary", "displayName": "Deep Orange", "canonical": "#DF4E23", "tonalRamp": ["#34150A", "#581F10", "#7B2C16", "#9E381C", "#C24421", "#DF4E23", "#F17C5B", "#FBCDBE"] },
+      "ink": { "role": "neutral", "displayName": "Service Anthracite", "canonical": "#18212C", "tonalRamp": ["#141B24", "#202B38", "#2C3A4B", "#3B4B5E", "#536275", "#718093", "#A5AFBA", "#E0E4E8"] },
+      "ink-soft": { "role": "neutral", "displayName": "Slate Ink", "canonical": "#465160", "tonalRamp": ["#1C222A", "#2C3540", "#3C4856", "#4D5B6A", "#687686", "#8994A0", "#BBC2C9", "#E7EAED"] },
+      "muted": { "role": "neutral", "displayName": "Quiet Slate", "canonical": "#697584", "tonalRamp": ["#292E34", "#3D454E", "#515C68", "#697584", "#84909D", "#A1AAB4", "#C7CDD3", "#ECEEF0"] },
+      "paper": { "role": "neutral", "displayName": "Counter Paper", "canonical": "#F7F8FA", "tonalRamp": ["#1C222A", "#303944", "#4A5662", "#68737E", "#89939D", "#AEB5BC", "#D4D8DC", "#F7F8FA"] },
+      "white": { "role": "neutral", "displayName": "Clean White", "canonical": "#FFFFFF", "tonalRamp": ["#202833", "#39434E", "#58616C", "#7A828B", "#A0A6AD", "#C4C8CD", "#E4E6E9", "#FFFFFF"] },
+      "line": { "role": "neutral", "displayName": "Divider Gray", "canonical": "#E4E7EB", "tonalRamp": ["#242A31", "#3F464F", "#5D646D", "#7D838B", "#A0A5AC", "#C0C4C9", "#D6D9DD", "#E4E7EB"] },
+      "green": { "role": "neutral", "displayName": "Ready Green", "canonical": "#22C55E", "tonalRamp": ["#0D2917", "#123F22", "#18552D", "#1D6B38", "#218146", "#22C55E", "#77DD9A", "#C9F3D7"] },
+      "green-ink": { "role": "neutral", "displayName": "Ready Ink", "canonical": "#166534", "tonalRamp": ["#0D2917", "#123F22", "#166534", "#2C7D4A", "#4E9667", "#75AF88", "#A7CBB3", "#DCEDE1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Editorial Serif", "purpose": "Landing-page display headline." },
+      "body": { "displayName": "Service Sans", "purpose": "Body copy, app controls, and operational labels." },
+      "label": { "displayName": "Tracked Label", "purpose": "Uppercase public-page kicker and compact metadata." }
+    },
+    "shadows": [
+      { "name": "soft-float", "value": "0 14px 40px rgb(24 33 44 / 8%)", "purpose": "Floating status cards and overlays." },
+      { "name": "paper-ticket", "value": "0 14px 40px rgb(24 33 44 / 12%)", "purpose": "Signature customer-ticket card." },
+      { "name": "action-hover", "value": "0 7px 16px rgb(223 78 35 / 18%)", "purpose": "Primary-action hover feedback." }
+    ],
+    "motion": [
+      { "name": "control-transition", "value": "180ms ease", "purpose": "Background, lift, and shadow changes for button hover." },
+      { "name": "rise-in", "value": "700ms cubic-bezier(.2,.8,.2,1)", "purpose": "Subtle entrance of the demo surface; reduced-motion preference shortens it." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "800px" },
+      { "name": "small-phone", "value": "480px" }
+    ]
+  },
+  "components": [
+    { "name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Confident orange action with a small hover lift.", "html": "<button class=\"ds-btn-primary\">Create ticket</button>", "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; background: #FF6B35; color: #fff; font: 700 15px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; cursor: pointer; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; } .ds-btn-primary:hover { background: #DF4E23; box-shadow: 0 7px 16px rgb(223 78 35 / 18%); transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 3px solid #FF6B35; outline-offset: 3px; } .ds-btn-primary:active { transform: translateY(0); }" },
+    { "name": "Secondary Button", "kind": "button", "refersTo": "button-secondary", "description": "Quiet white alternative for supporting actions.", "html": "<button class=\"ds-btn-secondary\">View ticket</button>", "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 1px solid #E4E7EB; border-radius: 9px; background: #fff; color: #18212C; font: 700 15px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; cursor: pointer; transition: background .18s ease, border-color .18s ease; } .ds-btn-secondary:hover { background: #f1f3f5; } .ds-btn-secondary:focus-visible { outline: 3px solid #FF6B35; outline-offset: 3px; }" },
+    { "name": "Text Field", "kind": "input", "refersTo": "input", "description": "A clear white field with a visible orange focus state.", "html": "<label class=\"ds-field\">Customer name<input class=\"ds-input\" placeholder=\"e.g. Yasmine\"></label>", "css": ".ds-field { display: grid; gap: 6px; color: #465160; font: 650 13px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d9dee4; border-radius: 8px; background: #fff; color: #18212C; font: 400 15px/1.5 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-input::placeholder { color: #727d8a; } .ds-input:focus-visible { outline: 3px solid rgb(255 107 53 / 20%); border-color: #FF6B35; }" },
+    { "name": "Tag", "kind": "chip", "refersTo": "tag", "description": "Compact neutral metadata tag.", "html": "<span class=\"ds-tag\">3 active</span>", "css": ".ds-tag { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #E4E7EB; border-radius: 999px; background: #fff; padding: 5px 9px; color: #465160; font: 700 11px/1.3 'Avenir Next', Avenir, 'Segoe UI', sans-serif; }" },
+    { "name": "Status Chip", "kind": "chip", "description": "Positive ready state for orders and customer alerts.", "html": "<span class=\"ds-status\"><span class=\"ds-dot\"></span>Ready</span>", "css": ".ds-status { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #e9f8ed; padding: 5px 9px; color: #166534; font: 750 11px/1.3 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }" },
+    { "name": "Working Surface", "kind": "card", "refersTo": "surface", "description": "Flat panel with a hairline border for operational content.", "html": "<section class=\"ds-surface\"><strong>Order queue</strong><p>Waiting · Preparing · Ready</p></section>", "css": ".ds-surface { border: 1px solid #E4E7EB; border-radius: 14px; background: #fff; padding: 21px; color: #18212C; font: 400 15px/1.55 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-surface p { margin: 6px 0 0; color: #697584; font-size: 13px; }" },
+    { "name": "Ticket Card", "kind": "custom", "description": "Notched, lightly rotated customer handoff ticket.", "html": "<article class=\"ds-ticket\"><small>BIPLY · TUNIS</small><strong>B-204</strong><hr><span>Yasmine B. · 2 chapatis</span></article>", "css": ".ds-ticket { position: relative; display: grid; gap: 12px; width: 255px; padding: 22px 23px 19px; border: 1px solid #e9e2db; border-radius: 15px; background: #fffdfa; color: #18212C; box-shadow: 0 14px 40px rgb(24 33 44 / 12%); transform: rotate(-4deg); font: 400 12px/1.45 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-ticket::before, .ds-ticket::after { position: absolute; top: 55%; width: 18px; height: 18px; border: 1px solid #e9e2db; border-radius: 50%; background: #F7F8FA; content: ''; } .ds-ticket::before { left: -10px; border-left-color: transparent; } .ds-ticket::after { right: -10px; border-right-color: transparent; } .ds-ticket strong { color: #DF4E23; font-size: 50px; letter-spacing: -.07em; line-height: 1; } .ds-ticket hr { width: 100%; border: 0; border-top: 1px dashed #d7cfc7; }" },
+    { "name": "Top Navigation", "kind": "nav", "description": "Slim white bar with a clear active destination.", "html": "<nav class=\"ds-nav\"><strong>Biply.</strong><a href=\"#features\">Features</a><button>Try the demo</button></nav>", "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; border-bottom: 1px solid #E4E7EB; color: #18212C; font: 650 13px/1.4 'Avenir Next', Avenir, 'Segoe UI', sans-serif; } .ds-nav a { color: inherit; text-decoration: none; } .ds-nav a:hover { color: #DF4E23; } .ds-nav button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 9px; background: #FF6B35; color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .ds-nav button:hover { background: #DF4E23; } .ds-nav button:focus-visible { outline: 3px solid #FF6B35; outline-offset: 3px; }" }
+  ],
+  "narrative": {
+    "northStar": "The Living Service Ticket (observed description, not a user-selected concept)",
+    "overview": "Biply's visual system turns a familiar numbered paper ticket into a calm digital service counter. The landing page gives that ticket a generous editorial stage; working screens use denser, practical panels so a team can read queue state quickly during service. Orange carries the action and ticket number, while dark ink anchors kitchen and dashboard surfaces. The quick customer handoff—scan, follow, return when ready—informs the notched ticket, thin dividers, orbit lines, and restrained motion.",
+    "keyCharacteristics": ["Paper-ticket motif", "Editorial serif plus readable sans-serif", "Orange actions and queue signals"],
+    "rules": [
+      { "name": "The Signal Rule", "body": "Use orange for a clear action or queue signal; keep large reading surfaces neutral.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Keep Georgia for display headlines and the sans-serif stack for product controls, body copy, and metadata.", "section": "typography" },
+      { "name": "The Service-Gaze Rule", "body": "Keep live counts, ticket numbers, and status labels visible before secondary detail on work screens.", "section": "layout" },
+      { "name": "The Quiet-Lift Rule", "body": "Use shadow to separate a floating ticket or transient control; use borders and tonal shifts for ordinary app panels.", "section": "elevation" }
+    ],
+    "dos": ["Do use the requested orange, anthracite, light background, and green roles already expressed in the stylesheet.", "Do retain clear focus rings and respect reduced-motion preferences.", "Do keep the queue legible at narrow widths and use RTL document direction for Arabic.", "Do preserve the distinction between display serif and sans-serif interface typography."],
+    "donts": ["Don't make green the primary call-to-action color; it is the ready-state signal.", "Don't add strong shadows to every dashboard panel; working panels use borders and tonal fills for most grouping.", "Don't remove the ticket's own notched shape or the subdued orbit geometry from the ticket illustration."]
+  }
+}

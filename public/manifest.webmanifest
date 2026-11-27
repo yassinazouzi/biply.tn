@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Biply — File d’attente",
+  "short_name": "Biply",
+  "description": "File d’attente et buzzer digital pour votre établissement.",
+  "lang": "fr-TN",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#ff6b35",
+  "icons": [{ "src": "/biply-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
